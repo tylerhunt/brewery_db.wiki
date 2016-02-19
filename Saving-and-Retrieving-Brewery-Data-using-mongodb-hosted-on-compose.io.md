@@ -4,12 +4,12 @@ In this tutorial I will show you how to retrieve data from an API,  and then sav
 
 We will be using the [brewery_db](https://github.com/tylerhunt/brewery_db) and [mongo](https://github.com/mongodb/mongo-ruby-driver) gems in this tutorial. The first thing we'll need to do is install the gems locally.
 ```
-    ruby-1.9.3-p551$ <b>gem install mongo</b>
+    ruby-1.9.3-p551$ <b>gem install mongo
     Fetching: mongo-2.2.2.gem (100%)
 	Successfully installed mongo-2.2.2
 	Installing ri documentation for mongo-2.2.2
     1 gem installed
-    ruby-1.9.3-p551$ <b>gem install brewery_db</b>
+    ruby-1.9.3-p551$ <b>gem install brewery_db
     Fetching: brewery_db-0.2.4.gem (100%)
     Successfully installed brewery_db-0.2.4
     Installing ri documentation for brewery_db-0.2.4

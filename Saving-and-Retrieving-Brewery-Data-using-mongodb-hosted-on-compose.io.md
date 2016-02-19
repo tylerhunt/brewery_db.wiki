@@ -31,7 +31,7 @@ require 'mongo'
 end
 ```
 
-You can find you compose database URI in the admin page associated with your database in the compose console. Also, enter your BreweryDB API key. Its quick and easy to [sign up here](http://www.brewerydb.com/developers).
+You can find your compose database URI in the admin page associated with your database in the compose console. Also, enter your BreweryDB API key. Its quick and easy to [sign up here](http://www.brewerydb.com/developers).
 
 Now might be a good time to sanity check the script. If you run the script now you should not get any errors.
 

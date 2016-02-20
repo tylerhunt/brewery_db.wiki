@@ -15,7 +15,7 @@ We will be using the [brewery_db](https://github.com/tylerhunt/brewery_db) and [
     Installing ri documentation for brewery_db-0.2.4
     1 gem installed
 ```
-
+#Making a Connection
 Now let's create a new ruby script. The first thing we will want to do in the script is require these gems at the top, along with creating connections to both Compose and BreweryDB.
 
 ```ruby
@@ -35,6 +35,7 @@ You can find your compose database URI in the admin page associated with your da
 
 Now might be a good time to sanity check the script. If you run the script now you should not get any errors. Is lets us know that our connection to both Compose and BreweryDB is good.
 
+#Search for Breweries
 OK, so far so good! Now let's search the BreweryDB database for a particular Brewery. Based on the brewery_db gem [documentation](https://github.com/tylerhunt/brewery_db#usage) we can do something like `name = brewery_db.search.breweries(q: 'urban')` to search all brewerys with the name "urban" in them. Lets give that a try along with a simple loop to display any results we find.
 
 ```ruby
@@ -108,8 +109,9 @@ puts "Enter a search term:"
 search_term = gets.chomp
 search_breweries search_term
 ```
-Go ahead and give this a try. When you run the script, you should be able to enter a word, then see any results that are returned. A couple of things to mention in the `search_breweries` method. First, I am creating a hash at the beginning of the method, and second, I am using `each_with_index` when displaying the search results, then saving each result into an element in the hash. This will allow the user to choose a brewery to save in the next step.
+Go ahead and give this a try. When you run the script, you should be able to enter a word, then see any results that are returned. A couple of things to mention in the `search_breweries` method. First, I am creating a hash at the beginning of the method, and second, I am using [each_with_index](http://apidock.com/ruby/Enumerator/each_with_index) when displaying the search results, then saving each result into an element in the hash. This will allow the user to choose a brewery by its index (plus one) to save in the next step.
 
+#Save our Favorite Breweries
 Now that we can search for Breweries, lets allow the user to save their favorite brewery to the database. First we will ask the user which brewery they would like to save and pass that input to a new method called `db_save`:
 
 ```ruby
@@ -130,8 +132,9 @@ def db_save(search_term)
   end
 end
 ```
-In the `db_save` method we are calling the `insert_one` method on our `@client` object to access our `favorite_breweries` database, then save the term associated with the hash key to the `:name` field. Next, we verify our data was saved, and if so we display a success message, and if not, we display an error. 
+In the `db_save` method we are calling the `insert_one` method on our `@client` object to access our `favorite_breweries` database, then save the term associated with the hash key to the `:name` field. Next, we verify our data was saved, and if so, we display a success message. If not, we display an error.
 
+#Retreive our Favorite Breweries
 Finally, let's add a method that will retrieve a list of our favorite breweries each time we run the script. We will create a method called `get_favorite_breweries` where we will use the `get` method to get a list of breweries we have saved to the database. Then we will use a simple loop and some parsing to display the data.
 
 ```ruby
@@ -201,3 +204,8 @@ search_term = gets.chomp
 db_save(search_term)
 get_favorite_breweries
 ```
+
+#Wrapping Up
+I hope this article has taken some of the mystery out of interacting with API's and hosted databases. Even if you are not a Ruby Developer, the process we used to make connections and interact with both the API and database should easily translate to other languages and frameworks.
+
+Good luck, and happy coding!

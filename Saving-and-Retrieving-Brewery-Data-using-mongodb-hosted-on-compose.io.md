@@ -33,7 +33,7 @@ end
 
 You can find your compose database URI in the admin page associated with your database in the compose console. Also, enter your BreweryDB API key. Its quick and easy to [sign up here](http://www.brewerydb.com/developers).
 
-Now might be a good time to sanity check the script. If you run the script now you should not get any errors.
+Now might be a good time to sanity check the script. If you run the script now you should not get any errors. Is lets us know that our connection to both Compose and BreweryDB is good.
 
 OK, so far so good! Now let's search the BreweryDB database for a particular Brewery. Based on the brewery_db gem [documentation](https://github.com/tylerhunt/brewery_db#usage) we can do something like `name = brewery_db.search.breweries(q: 'urban')` to search all brewerys with the name "urban" in them. Lets give that a try along with a simple loop to display any results we find.
 

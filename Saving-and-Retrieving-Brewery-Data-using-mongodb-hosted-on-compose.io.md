@@ -56,7 +56,7 @@ breweries.each do |b|
 end
 ```
 
-Go ahead and try the names of some of your favorite craft breweries around the country. The database is pretty comprehensive. When I run the script above I get:
+Go ahead and try the names of some of your favorite craft breweries. The database is pretty comprehensive. When I run the script above I get:
 
 ```
 ruby-1.9.3-p551$ ruby brewery.rb
